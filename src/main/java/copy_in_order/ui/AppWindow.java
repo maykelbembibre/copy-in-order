@@ -27,7 +27,7 @@ import javax.swing.JTextField;
 
 import copy_in_order.ui.j_components.DirectoryChooser;
 import copy_in_order.ui.j_components.FileJTextField;
-import copy_in_order.ui.j_components.FileSelectionJPanel;
+import copy_in_order.ui.j_components.SubFolderSelectionJPanel;
 import copy_in_order.ui.j_components.HorizontalSeparator;
 import copy_in_order.ui.j_components.ReadOnlyJTextArea;
 import copy_in_order.ui.j_components.buttons.StartJButton;
@@ -51,7 +51,7 @@ public class AppWindow extends JFrame {
 	private JButton sourceFileChooseButton;
 	private JButton destinationFileChooseButton;
 	private FileCopyTask task;
-	private FileSelectionJPanel fileSelectionPanel;
+	private SubFolderSelectionJPanel fileSelectionPanel;
 	
 	/**
 	 * Creates the window.
@@ -164,7 +164,7 @@ public class AppWindow extends JFrame {
 		JPanel fileCopyPanel = new JPanel();
 		fileCopyPanel.setLayout(new BoxLayout(fileCopyPanel, BoxLayout.Y_AXIS));
 		
-		this.fileSelectionPanel = new FileSelectionJPanel();
+		this.fileSelectionPanel = new SubFolderSelectionJPanel();
 		this.fileSelectionPanel.setBorder(BorderFactory.createEmptyBorder(GAP, GAP, GAP, GAP));
 		fileCopyPanel.add(this.fileSelectionPanel);
 		fileCopyPanel.add(new HorizontalSeparator());

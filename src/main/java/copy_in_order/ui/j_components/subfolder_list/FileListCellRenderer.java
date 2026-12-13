@@ -1,5 +1,6 @@
 package copy_in_order.ui.j_components.subfolder_list;
 
+import java.awt.Color;
 import java.awt.Component;
 import java.io.File;
 import java.util.Map;
@@ -45,6 +46,10 @@ public class FileListCellRenderer implements ListCellRenderer<File> {
 		JCheckBox checkBox = new JCheckBox(name);
 		checkBox.setSelected(isCheckboxSelected);
 		checkBox.setEnabled(this.enabled);
+		
+		// Make the background of the checkboxes match the panel they are on.
+		checkBox.setBackground(Color.WHITE);
+		
 		return checkBox;
 	}
 	

@@ -21,7 +21,11 @@ import copy_in_order.ui.j_components.subfolder_list.FileJList;
 import copy_in_order.ui.j_components.subfolder_list.NoSelectionModel;
 import copy_in_order.ui.workers.FileCopyTask;
 
-public class FileSelectionJPanel extends JPanel {
+/**
+ * This is the area of the GUI where the user can select either all
+ * subfolders or only specific subfolders to copy.
+ */
+public class SubFolderSelectionJPanel extends JPanel {
 
 	private static final long serialVersionUID = 1503627171176547121L;
 
@@ -30,7 +34,10 @@ public class FileSelectionJPanel extends JPanel {
 	private final JRadioButton allButton;
 	private JComponent subfolderListScrollPane;
 	
-	public FileSelectionJPanel() {
+	/**
+	 * Creates a subfolder selection panel.
+	 */
+	public SubFolderSelectionJPanel() {
 		super(new BorderLayout());
 		JPanel pageStartPanel = new JPanel();
 		pageStartPanel.setLayout(new BoxLayout(pageStartPanel, BoxLayout.Y_AXIS));
@@ -93,6 +100,8 @@ public class FileSelectionJPanel extends JPanel {
 			subfolders = fileOrderManager.getChildren(directory);
 		}
 		this.reloadList(subfolders);
+		
+		// Have all subfolders be copied by default after having displayed them on screen.
 		this.allButton.doClick();
 	}
 	
